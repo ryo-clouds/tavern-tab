@@ -4,7 +4,7 @@
 
 - **Live app:** https://tavern-tab.ryoclouds.workers.dev
 - **Realm on gnoweb (Onyx testnet):** https://onyx.testnets.gno.land/r/g1u74rp8sq0rzt7cdvvwu2fqurj3v9yfprk24k0k/taverntab
-- **Demo video:** [VIDEO-URL]
+- **Demo video:** https://youtu.be/SGuYlR-JJZY
 - **Repository:** https://github.com/ryo-clouds/tavern-tab
 
 Built for the Gnome Tavern hackathon (Gno.land, DoraHacks). Judging:
