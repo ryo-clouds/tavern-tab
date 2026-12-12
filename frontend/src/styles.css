@@ -1,0 +1,157 @@
+:root {
+  color-scheme: dark;
+  --bg: #171410;
+  --card: #221d18;
+  --text: #f3ead9;
+  --muted: #a89a83;
+  --accent: #d9a441;
+  --ok: #7fb069;
+  --warn: #e0a458;
+  --err: #e06c5a;
+  --border: #3a322a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; }
+main.narrow { max-width: 680px; }
+h1 { margin: 0 0 4px; font-size: 28px; }
+h2 { margin: 0 0 12px; font-size: 18px; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.topbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tagline { margin: 0; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  background: var(--accent);
+  color: #1a1408;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.small { padding: 4px 10px; font-size: 13px; }
+button.secondary {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+a { color: var(--accent); }
+code { background: #00000055; padding: 1px 5px; border-radius: 4px; }
+
+/* State chips (FigCraft frame 04: one chip per state). */
+.chip {
+  display: inline-block;
+  background: var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.chip-network { background: #2a241d; color: var(--ok); }
+.chip-created { background: var(--accent); color: #1a1408; }
+.chip-funded { background: var(--ok); color: #14210f; }
+.chip-settled { background: #6b6257; color: #f3ead9; }
+.chip-failed { background: var(--err); color: #2b0f0a; }
+
+/* Board rows (FigCraft frame 02): one row per open tab, no card grid. */
+.tab-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 8px 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.tab-row:hover { border-color: var(--accent); }
+.tab-row-title { flex: 1 1 auto; overflow-wrap: anywhere; }
+.tab-row-price { flex: 0 0 auto; font-weight: 600; }
+.tab-row-arrow { flex: 0 0 auto; color: var(--muted); }
+.pager { align-items: center; margin: 12px 0 4px; }
+
+/* Create form. */
+.field { display: block; margin: 12px 0; }
+.field > span:first-child { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.field input {
+  width: 100%;
+  background: #171410;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.field input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.field-error { color: var(--err); font-size: 13px; }
+
+/* Detail view (FigCraft frame 01). */
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.detail-title { margin: 8px 0 0; font-size: 20px; }
+.detail-price { text-align: right; }
+.price-big { font-size: 32px; font-weight: 700; line-height: 1.1; }
+
+@media (max-width: 640px) {
+  .tab-row { flex-wrap: wrap; gap: 8px; }
+  .tab-row-title { flex-basis: 100%; }
+  .detail-price { text-align: left; }
+  .price-big { font-size: 26px; }
+}
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.ok { color: var(--ok); }
+.warn { color: var(--warn); }
+.error { color: var(--err); }
+dl { margin: 0; }
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+dl div:last-child { border-bottom: none; }
+dt { color: var(--muted); flex: 0 0 auto; }
+dd { margin: 0; text-align: right; }
+.tag {
+  background: var(--accent);
+  color: #1a1408;
+  border-radius: 4px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+a { color: var(--accent); }
+code { background: #00000055; padding: 1px 5px; border-radius: 4px; }
