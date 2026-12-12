@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tavern Tab — Gno dApp</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main id="app-main">
+      <header class="topbar">
+        <div>
+          <h1>Tavern Tab</h1>
+          <p class="muted tagline">Escrow, settled at the end of the night.</p>
+        </div>
+        <div class="topbar-right">
+          <span id="network-chip" class="chip chip-network">ONYX TESTNET</span>
+          <button id="connect-btn" type="button">Connect Adena</button>
+          <button id="network-btn" type="button" class="secondary" hidden>Switch network</button>
+        </div>
+      </header>
+      <p id="wallet-line" class="muted">Not connected. Reads below work without a wallet.</p>
+      <p id="faucet-line" class="muted small"></p>
+
+      <!-- ============ BOARD VIEW (FigCraft frame 02) ============ -->
+      <section id="board-view">
+        <h2>Open tabs <button id="refresh-btn" type="button" class="small">↻ Refresh</button></h2>
+        <p id="board-counts" class="muted">Reading the board…</p>
+        <div id="board-error"></div>
+        <div id="board-list"></div>
+        <div id="board-pager" class="row pager">
+          <button id="prev-btn" type="button" class="secondary" disabled>← Newer</button>
+          <span id="page-label" class="muted small"></span>
+          <button id="next-btn" type="button" class="secondary" disabled>Older →</button>
+        </div>
+
+        <section class="card">
+          <h2>+ Open a new tab <span class="muted small">— create an escrow</span></h2>
+          <p class="muted small">Buyer, seller, arbiter, price — settled at the end of the night.
+            You are the buyer; the seller and the innkeeper (arbiter) are the addresses below.</p>
+          <form id="create-form" novalidate>
+            <label class="field">
+              <span>Seller address (g1…)</span>
+              <input id="create-seller" type="text" inputmode="text" autocomplete="off"
+                placeholder="g1…" />
+              <span id="create-seller-error" class="field-error"></span>
+            </label>
+            <label class="field">
+              <span>Arbiter (innkeeper) address (g1…)</span>
+              <input id="create-arbiter" type="text" inputmode="text" autocomplete="off"
+                placeholder="g1…" />
+              <span id="create-arbiter-error" class="field-error"></span>
+            </label>
+            <label class="field">
+              <span>Price (whole GNOT)</span>
+              <input id="create-price" type="text" inputmode="numeric" autocomplete="off"
+                placeholder="1" />
+              <span id="create-price-error" class="field-error"></span>
+            </label>
+            <label class="field">
+              <span>Title (1–80 bytes)</span>
+              <input id="create-title" type="text" autocomplete="off" maxlength="120"
+                placeholder="Fix my landing page" />
+              <span id="create-title-error" class="field-error"></span>
+            </label>
+            <div class="row">
+              <button id="create-btn" type="submit">Pin this tab</button>
+            </div>
+            <p id="create-hint" class="muted small">Connect Adena to open a tab.</p>
+          </form>
+        </section>
+      </section>
+
+      <!-- ============ DETAIL VIEW (FigCraft frame 01) ============ -->
+      <section id="detail-view" hidden>
+        <p><a href="#/" id="back-link">← Back to the board</a></p>
+        <div id="detail-error"></div>
+        <div id="detail-body"></div>
+      </section>
+
+      <!-- ============ TRANSACTION (FigCraft frame 04 — 7 states, never a spinner) ============ -->
+      <section class="card">
+        <h2>Transaction</h2>
+        <div id="tx-box"><p class="muted">No transaction yet.</p></div>
+      </section>
+
+      <p class="muted small">
+        No backend · No login · The gnoweb fallback renders this realm with no frontend at all.
+        <span id="footer-faucet"></span>
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
